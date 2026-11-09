@@ -235,17 +235,13 @@ final class MaNeuWorkflowSeeder
                 );
                 $desiredActionIds[] = $resolve->id;
 
-                // Orphans nur entfernen, wenn keine Action-Runs daran hängen (kein Cascade-Wipe laufender Flows).
+                // Orphans nur auf diesem Step entfernen, und nur ohne Action-Runs.
+                // Nicht schritt- oder typübergreifend löschen: core.resolve_assignee hängt an
+                // jedem Step, und Actions wie ma_neu.add_ldap_groups werden von anderen
+                // Workflow-Typen wiederverwendet.
                 WorkflowStepAction::query()
                     ->where('step_id', $step->id)
                     ->whereNotIn('action_id', $desiredActionIds)
-                    ->whereDoesntHave('actionRuns')
-                    ->delete();
-
-                // Gleiche Action nicht auf anderen Steps stehen lassen (z. B. nach Verschieben).
-                WorkflowStepAction::query()
-                    ->whereIn('action_id', $desiredActionIds)
-                    ->where('step_id', '!=', $step->id)
                     ->whereDoesntHave('actionRuns')
                     ->delete();
             }
