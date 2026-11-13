@@ -768,6 +768,7 @@ $claim = function (FlowClaimService $claims): void {
     $flow = $this->flow;
     abort_unless(FlowAccess::canClaim($flow, Auth::user()), 403);
     $claims->claim($flow, Auth::user());
+    unset($this->flow);
     Flux::toast(variant: 'success', text: 'Workflow dir zugewiesen.');
 };
 
@@ -775,6 +776,7 @@ $release = function (FlowClaimService $claims): void {
     $flow = $this->flow;
     abort_unless(FlowAccess::canRelease($flow, Auth::user()), 403);
     $claims->release($flow, Auth::user());
+    unset($this->flow);
     Flux::toast(variant: 'success', text: 'Zuweisung gelöscht – wieder Gruppen-Pool.');
 };
 

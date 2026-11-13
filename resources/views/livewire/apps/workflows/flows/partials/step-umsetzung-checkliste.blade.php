@@ -3,12 +3,7 @@
     $status = $this->umsetzungChecklistStatus;
 @endphp
 <div class="space-y-6">
-    @if(filled($this->flow->getPayloadValue('bemerkungen')))
-        <flux:callout icon="chat-bubble-left-right">
-            <flux:callout.heading>Bemerkungen aus Schritt 2</flux:callout.heading>
-            <flux:callout.text>{{ $this->flow->getPayloadValue('bemerkungen') }}</flux:callout.text>
-        </flux:callout>
-    @endif
+    @include('intranet-app-workflows::livewire.apps.workflows.flows.partials.supervisor-brief', ['flow' => $this->flow])
 
     <div class="space-y-3">
         <flux:heading size="md">Automatische Prüfungen</flux:heading>
@@ -76,7 +71,8 @@
 
         @foreach($this->currentStep->inputs as $input)
             @continue(! \Hwkdo\IntranetAppWorkflows\Support\StepFormRules::isVisible($input, $this->checklistFormContext))
-            <div wire:key="umsetzung-check-{{ $input->key }}">
+            <div wire:key="umsetzung-check-{{ $input->key }}" class="space-y-3">
+                @include('intranet-app-workflows::livewire.apps.workflows.flows.partials.supervisor-check-note', ['flow' => $this->flow, 'checkKey' => $input->key])
                 <x-intranet-app-workflows::step-field :input="$input" />
             </div>
         @endforeach

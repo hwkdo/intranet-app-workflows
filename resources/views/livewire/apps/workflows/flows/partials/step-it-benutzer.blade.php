@@ -1,11 +1,6 @@
 {{-- Step 3 (IT Benutzer): Username-Vorschlag + LDAP-Gruppen wie Legacy MaNeu/Step3 --}}
 <div class="space-y-6">
-    @if(filled($this->flow->getPayloadValue('bemerkungen')))
-        <flux:callout icon="chat-bubble-left-right">
-            <flux:callout.heading>Bemerkungen aus Schritt 2</flux:callout.heading>
-            <flux:callout.text>{{ $this->flow->getPayloadValue('bemerkungen') }}</flux:callout.text>
-        </flux:callout>
-    @endif
+    @include('intranet-app-workflows::livewire.apps.workflows.flows.partials.supervisor-brief', ['flow' => $this->flow])
 
     <flux:field>
         <flux:label>Username (AD) *</flux:label>

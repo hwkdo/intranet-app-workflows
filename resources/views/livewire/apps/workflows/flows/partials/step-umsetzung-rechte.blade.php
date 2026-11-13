@@ -1,11 +1,6 @@
 {{-- Step IT-Rechte (ma_umsetzung): LDAP ±, Intranet-Rollen ±, Pickup --}}
 <div class="space-y-6">
-    @if(filled($this->flow->getPayloadValue('bemerkungen')))
-        <flux:callout icon="chat-bubble-left-right">
-            <flux:callout.heading>Bemerkungen aus Schritt 2</flux:callout.heading>
-            <flux:callout.text>{{ $this->flow->getPayloadValue('bemerkungen') }}</flux:callout.text>
-        </flux:callout>
-    @endif
+    @include('intranet-app-workflows::livewire.apps.workflows.flows.partials.supervisor-brief', ['flow' => $this->flow])
 
     <flux:callout icon="user">
         <flux:callout.heading>Mitarbeiter</flux:callout.heading>
