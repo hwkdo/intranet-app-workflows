@@ -85,6 +85,7 @@ class IntranetAppWorkflows implements IntranetAppInterface, ProvidesBackgroundAc
                 mandatory: true,
                 defaultEnabled: true,
                 defaultChannels: ['inbox', 'mail'],
+                requiredChannels: ['mail'],
             ),
             new NotificationTypeDefinition(
                 key: 'workflows.assigned_group',
