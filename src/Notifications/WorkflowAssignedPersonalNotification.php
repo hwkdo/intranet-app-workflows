@@ -31,7 +31,7 @@ class WorkflowAssignedPersonalNotification extends IntranetNotification
 
         return (new MailMessage)
             ->subject('Workflow zugewiesen: '.$title)
-            ->line('Dir wurde ein Workflow zur Bearbeitung zugewiesen.')
+            ->line('Ihnen wurde ein Workflow zur Bearbeitung zugewiesen.')
             ->line($title.($step !== null ? ' – Schritt: '.$step : ''))
             ->action('Workflow öffnen', $this->url());
     }
