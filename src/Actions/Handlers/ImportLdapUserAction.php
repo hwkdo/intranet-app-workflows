@@ -82,6 +82,11 @@ final class ImportLdapUserAction implements WorkflowActionInterface
             $messages[] = "User ID {$user->id}: personalnr gesetzt";
         }
 
+        if ($user->onboarding_dokumente === null) {
+            $user->onboarding_dokumente = false;
+            $messages[] = "User ID {$user->id}: onboarding offen gesetzt";
+        }
+
         $user->save();
 
         return ActionResult::succeeded(
